@@ -1,0 +1,60 @@
+<section class="olw-widget olw-stack" lang="zh-CN">
+  <header>
+    <h3 class="olw-title">二分查找需要什么条件？</h3>
+    <p class="olw-lead">选择能保证每次比较后安全排除半个区间的条件。</p>
+  </header>
+  <form class="olw-stack">
+    <fieldset class="olw-fieldset">
+      <legend class="olw-note">选择一个答案</legend>
+      <div class="olw-stack" style="gap:var(--olw-2)">
+        <label class="olw-option"><input type="radio" name="answer" value="length"> 元素个数是 2 的幂</label>
+        <label class="olw-option"><input type="radio" name="answer" value="sorted"> 元素按同一比较规则排列</label>
+        <label class="olw-option"><input type="radio" name="answer" value="unique"> 所有元素互不相同</label>
+      </div>
+    </fieldset>
+    <div class="olw-row">
+      <button type="button" data-check class="olw-button olw-button--primary">检查答案</button>
+      <button type="button" data-reset class="olw-button">重试</button>
+    </div>
+  </form>
+  <p class="olw-feedback" role="status">提交后会显示反馈。</p>
+  <details class="olw-explanation">
+    <summary>查看解析</summary>
+    <p>以升序数组为例，若中点值小于目标，左侧的值都不大于中点，也必然小于目标，所以可以排除左半区间。数组长度和是否重复都不影响这一步推理。</p>
+  </details>
+</section>
+<script>
+(root) => {
+  const form = root.querySelector("form");
+  const feedback = root.querySelector("[role=status]");
+  const explanation = root.querySelector("details");
+  const prompt = "提交后会显示反馈。";
+  const responses = {
+    length: "任意长度都可以选中点。想想什么条件能确定左半区间的取值范围。",
+    sorted: "正确。有序性让一次中点比较就能排除一整个区间。",
+    unique: "重复值不妨碍判断目标在哪半边。试着比较有重复值的有序数组。"
+  };
+
+  function show(text, state = "") {
+    feedback.textContent = text;
+    feedback.dataset.state = state;
+  }
+
+  form.querySelector("[data-check]").addEventListener("click", () => {
+    const choice = form.querySelector("input:checked");
+    if (!choice) {
+      show("先选择一个条件，再检查答案。", "warn");
+      form.querySelector("input").focus();
+      return;
+    }
+    show(responses[choice.value], choice.value === "sorted" ? "good" : "warn");
+  });
+  form.addEventListener("change", () => show(prompt));
+  form.querySelector("[data-reset]").addEventListener("click", () => {
+    form.reset();
+    explanation.open = false;
+    show(prompt);
+    form.querySelector("input").focus();
+  });
+}
+</script>

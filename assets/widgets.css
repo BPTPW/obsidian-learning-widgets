@@ -1,0 +1,192 @@
+/* Obsidian Learning Widgets. Inline this stylesheet once per output block. */
+.olw-widget {
+  color-scheme: light;
+  --olw-surface: var(--background-primary, Canvas);
+  --olw-muted-surface: var(--background-secondary, #f6f7f8);
+  --olw-ink: var(--text-normal, CanvasText);
+  --olw-muted: var(--text-muted, #52606e);
+  --olw-line: var(--background-modifier-border, #d9dfe5);
+  --olw-accent: var(--text-accent, #126659);
+  --olw-focus: var(--interactive-accent, #197b6c);
+  --olw-selected: var(--olw-muted-surface);
+  --olw-good: #176647;
+  --olw-warn: #8b4a24;
+  --olw-1: .25rem;
+  --olw-2: .5rem;
+  --olw-3: .75rem;
+  --olw-4: 1rem;
+  --olw-5: 1.5rem;
+  --olw-radius: .625rem;
+  --olw-font: var(--font-interface, system-ui, -apple-system, sans-serif);
+  --olw-mono: var(--font-monospace, ui-monospace, monospace);
+  box-sizing: border-box;
+  container-type: inline-size;
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-inline-size: 44rem;
+  margin-block: .75rem;
+  padding: clamp(.875rem, 4%, 1.625rem);
+  border: 1px solid var(--olw-line);
+  border-radius: 1rem;
+  background: var(--olw-surface);
+  color: var(--olw-ink);
+  font: 400 .9375rem/1.5 var(--olw-font);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: dark) {
+  .olw-widget { color-scheme: dark; }
+}
+.theme-light .olw-widget { color-scheme: light; }
+.theme-dark .olw-widget { color-scheme: dark; }
+@supports (color: color-mix(in srgb, red, blue)) {
+  .olw-widget { --olw-selected: color-mix(in srgb, var(--olw-accent) 10%, var(--olw-surface)); }
+}
+@supports (color: light-dark(white, black)) {
+  .olw-widget {
+    --olw-surface: var(--background-primary, light-dark(#fff, #181c20));
+    --olw-muted-surface: var(--background-secondary, light-dark(#f6f7f8, #23282e));
+    --olw-ink: var(--text-normal, light-dark(#1c232b, #ecf0f3));
+    --olw-muted: var(--text-muted, light-dark(#52606e, #abb7c2));
+    --olw-line: var(--background-modifier-border, light-dark(#d9dfe5, #39424a));
+    --olw-accent: var(--text-accent, light-dark(#126659, #81cfbc));
+    --olw-focus: var(--interactive-accent, light-dark(#197b6c, #81cfbc));
+    --olw-good: light-dark(#176647, #9bdfbd);
+    --olw-warn: light-dark(#8b4a24, #ffc295);
+  }
+}
+.olw-widget *, .olw-widget *::before, .olw-widget *::after { box-sizing: inherit; }
+.olw-widget :where(p, figure, fieldset) { margin: 0; }
+.olw-widget [hidden] { display: none !important; }
+.olw-widget .olw-title {
+  margin: 0;
+  color: var(--olw-ink);
+  font: 650 clamp(1.125rem, 1rem + .6vw, 1.375rem)/1.25 var(--olw-font);
+  letter-spacing: -.015em;
+}
+.olw-widget .olw-lead { margin-block-start: var(--olw-2); color: var(--olw-muted); }
+.olw-widget.olw-stack, .olw-widget .olw-stack { display: grid; min-inline-size: 0; gap: var(--olw-4); }
+.olw-widget .olw-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--olw-2);
+}
+.olw-widget .olw-between { justify-content: space-between; }
+.olw-widget .olw-label { font-weight: 600; }
+.olw-widget .olw-note { color: var(--olw-muted); font-size: .84375rem; }
+.olw-widget .olw-number { font: 600 .9375rem/1.35 var(--olw-mono); font-variant-numeric: tabular-nums; }
+.olw-widget .olw-button,
+.olw-widget .olw-cell {
+  appearance: none;
+  min-block-size: 2.75rem;
+  block-size: auto;
+  margin: 0;
+  border: 1px solid var(--olw-line);
+  border-radius: var(--olw-radius);
+  background: var(--olw-surface);
+  color: var(--olw-ink);
+  box-shadow: none;
+  padding: .5rem .875rem;
+  font: 600 .875rem/1.2 var(--olw-font);
+  white-space: normal;
+  cursor: pointer;
+}
+.olw-widget .olw-button--primary,
+.olw-widget .olw-cell[aria-pressed="true"] {
+  border-color: var(--olw-accent);
+  background: var(--olw-selected);
+  color: var(--olw-accent);
+}
+@media (hover: hover) {
+  .olw-widget .olw-button:not(:disabled):hover,
+  .olw-widget button.olw-cell:hover,
+  .olw-widget .olw-option:hover {
+    border-color: var(--olw-accent);
+    background: var(--olw-selected);
+  }
+}
+.olw-widget .olw-button:disabled { opacity: .52; cursor: default; }
+.olw-widget :focus-visible {
+  outline: 2px solid var(--olw-focus);
+  outline-offset: 2px;
+}
+.olw-widget .olw-tag {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.65rem;
+  padding: .125rem .55rem;
+  border-radius: 10rem;
+  background: var(--olw-muted-surface);
+  color: var(--olw-muted);
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.olw-widget .olw-tag[data-state="active"] { color: var(--olw-accent); background: var(--olw-selected); }
+.olw-widget .olw-cell {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  padding: .25rem;
+  font: 600 1rem/1.3 var(--olw-mono);
+}
+.olw-widget .olw-fieldset { min-inline-size: 0; padding: 0; border: 0; }
+.olw-widget .olw-fieldset legend { padding: 0; margin-block-end: var(--olw-2); }
+.olw-widget .olw-option {
+  display: flex;
+  align-items: center;
+  gap: var(--olw-3);
+  min-block-size: 2.75rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--olw-line);
+  border-radius: var(--olw-radius);
+  cursor: pointer;
+}
+.olw-widget .olw-option:has(input:checked) {
+  border-color: var(--olw-accent);
+  background: var(--olw-selected);
+}
+.olw-widget .olw-option input[type="radio"] {
+  flex: none;
+  margin: 0;
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+  accent-color: var(--olw-focus);
+  appearance: auto;
+}
+.olw-widget input.olw-range {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  margin: 0;
+  accent-color: var(--olw-focus);
+  background: transparent;
+  appearance: auto;
+}
+.olw-widget .olw-feedback {
+  min-block-size: 3rem;
+  padding: .625rem .75rem;
+  border-inline-start: 2px solid var(--olw-line);
+  border-radius: 0 var(--olw-radius) var(--olw-radius) 0;
+  background: var(--olw-muted-surface);
+  color: var(--olw-muted);
+  font-size: .875rem;
+}
+.olw-widget .olw-feedback[data-state="good"] { border-color: var(--olw-good); color: var(--olw-good); }
+.olw-widget .olw-feedback[data-state="warn"] { border-color: var(--olw-warn); color: var(--olw-warn); }
+.olw-widget .olw-figure {
+  padding: .5rem;
+  border: 1px solid var(--olw-line);
+  border-radius: var(--olw-radius);
+  background: var(--olw-muted-surface);
+}
+.olw-widget .olw-figure svg { display: block; inline-size: 100%; block-size: auto; }
+.olw-widget .olw-axis { stroke: var(--olw-muted); stroke-width: 1; }
+.olw-widget .olw-gridline { stroke: var(--olw-line); stroke-width: 1; }
+.olw-widget .olw-mark { fill: var(--olw-accent); }
+.olw-widget .olw-svg-label { fill: var(--olw-muted); font: 12px var(--olw-mono); }
+.olw-widget .olw-explanation { color: var(--olw-muted); font-size: .875rem; }
+.olw-widget .olw-explanation summary { min-block-size: 2.75rem; align-content: center; cursor: pointer; color: var(--olw-ink); }
+@container (max-width: 26rem) {
+  .olw-widget .olw-svg-label { font-size: 16px; }
+}

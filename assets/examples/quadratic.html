@@ -1,0 +1,71 @@
+<section class="olw-widget olw-stack" lang="zh-CN">
+  <header>
+    <h3 class="olw-title">二次函数的开口与宽窄</h3>
+    <p class="olw-lead">调整 a 并比较曲线。a 穿过 0 时，图形发生了什么变化？</p>
+  </header>
+  <figure class="olw-figure">
+    <svg viewBox="0 0 408 265" role="img" aria-label="二次函数与参照曲线的坐标图">
+      <path class="olw-gridline" fill="none" d="M44 18V234 M124 18V234 M284 18V234 M364 18V234 M44 18H364 M44 72H364 M44 180H364 M44 234H364"/>
+      <path class="olw-axis" fill="none" d="M35 126H376 M204 12V240"/>
+      <g class="olw-svg-label">
+        <text x="380" y="120">x</text><text x="214" y="19">y</text>
+        <text x="40" y="145">−2</text><text x="359" y="145">2</text>
+        <text x="181" y="26">4</text><text x="177" y="240">−4</text>
+        <text x="210" y="145">0</text>
+      </g>
+      <path data-reference fill="none" stroke="var(--olw-muted)" stroke-width="1.35" stroke-dasharray="4 4"/>
+      <path data-curve fill="none" stroke="var(--olw-accent)" stroke-width="2.7" stroke-linecap="round"/>
+      <circle class="olw-mark" cx="204" cy="126" r="4"/>
+    </svg>
+    <figcaption class="olw-note">实线为当前函数，虚线为 y = x²。</figcaption>
+  </figure>
+  <label>
+    <span class="olw-row olw-between">
+      <span class="olw-label">系数 a</span>
+      <span class="olw-number" data-value></span>
+    </span>
+    <input class="olw-range" type="range" min="-2" max="2" step=".25" value=".5">
+  </label>
+  <div class="olw-row olw-between">
+    <span class="olw-note" data-observation></span>
+    <button type="button" class="olw-button">重置</button>
+  </div>
+</section>
+<script>
+(root) => {
+  const range = root.querySelector("input");
+  const curve = root.querySelector("[data-curve]");
+  const observation = root.querySelector("[data-observation]");
+  const value = root.querySelector("[data-value]");
+
+  function pathFor(a) {
+    const limit = a === 0 ? 2 : Math.min(2, Math.sqrt(4 / Math.abs(a)));
+    return Array.from({ length: 81 }, (_, index) => {
+      const x = limit * (index - 40) / 40;
+      return `${(204 + 80 * x).toFixed(2)} ${(126 - 27 * a * x * x).toFixed(2)}`;
+    }).map((point, index) => (index === 0 ? "M" : "L") + point).join(" ");
+  }
+
+  function render() {
+    const a = Number(range.value);
+    const width = Math.abs(a);
+    value.textContent = `a = ${a}`;
+    curve.setAttribute("d", pathFor(a));
+    if (a === 0) {
+      observation.textContent = "a = 0 时，图形退化为直线 y = 0。";
+      return;
+    }
+    const direction = a > 0 ? "向上" : "向下";
+    const comparison = width < 1 ? "比参照曲线宽" : width > 1 ? "比参照曲线窄" : "与参照曲线等宽";
+    observation.textContent = `开口${direction}，${comparison}。`;
+  }
+
+  root.querySelector("[data-reference]").setAttribute("d", pathFor(1));
+  range.addEventListener("input", render);
+  root.querySelector("button").addEventListener("click", () => {
+    range.value = range.defaultValue;
+    render();
+  });
+  render();
+}
+</script>

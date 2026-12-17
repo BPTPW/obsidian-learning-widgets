@@ -1,0 +1,97 @@
+<section class="olw-widget olw-sort olw-stack" lang="zh-CN">
+  <style>
+    .olw-sort .olw-sorted { fill: var(--olw-selected); stroke: var(--olw-accent); }
+    .olw-sort .olw-unsorted { fill: var(--olw-surface); stroke: var(--olw-line); }
+    .olw-sort .olw-current { stroke: var(--olw-accent); stroke-width: 2.5; }
+    .olw-sort .olw-bar { fill: var(--olw-ink); }
+    .olw-sort .olw-bar-label { fill: var(--olw-ink); font: 600 16px var(--olw-mono); text-anchor: middle; }
+    @container (max-width: 26rem) {
+      .olw-sort .olw-bar-label { font-size: 20px; }
+    }
+  </style>
+  <header>
+    <h3 class="olw-title">插入排序逐步演示</h3>
+    <p class="olw-lead">先预测当前元素会插到哪里，再前进一步。</p>
+  </header>
+  <figure class="olw-figure">
+    <svg viewBox="0 0 400 158" role="img"></svg>
+    <figcaption class="olw-note">浅色底表示已排序前缀，粗边框标记当前处理的元素。</figcaption>
+  </figure>
+  <div class="olw-row"><span class="olw-tag" data-step></span></div>
+  <p class="olw-feedback" role="status"></p>
+  <div class="olw-row">
+    <button class="olw-button" type="button" data-back>上一步</button>
+    <button class="olw-button olw-button--primary" type="button" data-next>下一步</button>
+    <button class="olw-button" type="button" data-reset>重置</button>
+  </div>
+</section>
+<script>
+(root) => {
+  const input = [7, 3, 5, 2, 6];
+  const values = [...input];
+  const states = [{
+    values: [...values], sorted: 1, active: 1,
+    note: "单个元素 7 已有序。接下来要把 3 插入这个前缀。"
+  }];
+  for (let index = 1; index < values.length; index++) {
+    const key = values[index];
+    let slot = index;
+    while (slot > 0 && values[slot - 1] > key) slot--;
+    const moved = values.slice(slot, index);
+    values.splice(index, 1);
+    values.splice(slot, 0, key);
+    states.push({
+      values: [...values],
+      sorted: index + 1,
+      active: slot,
+      note: moved.length
+        ? `把 ${moved.join("、")} 向右移动一位，将 ${key} 插到第 ${slot + 1} 位。`
+        : `${key} 已在正确位置，直接把它纳入有序前缀。`
+    });
+  }
+
+  let index = 0;
+  const svg = root.querySelector("svg");
+  const back = root.querySelector("[data-back]");
+  const next = root.querySelector("[data-next]");
+  const reset = root.querySelector("[data-reset]");
+  const step = root.querySelector("[data-step]");
+  const feedback = root.querySelector("[role=status]");
+  const ns = "http://www.w3.org/2000/svg";
+
+  function shape(tag, attributes, content) {
+    const element = root.ownerDocument.createElementNS(ns, tag);
+    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, String(value));
+    if (content !== undefined) element.textContent = content;
+    return element;
+  }
+
+  function render() {
+    const state = states[index];
+    svg.replaceChildren();
+    svg.setAttribute("aria-label", `当前数组 ${state.values.join("、")}，前 ${state.sorted} 项已排序`);
+    state.values.forEach((value, slot) => {
+      const x = 16 + slot * 75;
+      const height = value * 12;
+      const style = slot < state.sorted ? "olw-sorted" : "olw-unsorted";
+      const frame = slot === state.active ? `${style} olw-current` : style;
+      svg.append(
+        shape("rect", { x, y: 10, width: 66, height: 128, rx: 8, class: frame }),
+        shape("rect", { x: x + 27, y: 106 - height, width: 12, height, rx: 4, class: "olw-bar" }),
+        shape("text", { x: x + 33, y: 128, class: "olw-bar-label" }, value)
+      );
+    });
+    const complete = index === states.length - 1;
+    step.textContent = complete ? "排序完成" : `已插入 ${index} / ${states.length - 1}`;
+    step.dataset.state = complete ? "active" : "";
+    feedback.textContent = state.note + (complete ? " 整个数组现已有序。" : "");
+    back.disabled = index === 0;
+    next.disabled = complete;
+  }
+
+  back.addEventListener("click", () => { index--; render(); });
+  next.addEventListener("click", () => { index++; render(); });
+  reset.addEventListener("click", () => { index = 0; render(); });
+  render();
+}
+</script>
